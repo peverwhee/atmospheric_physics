@@ -28,19 +28,10 @@ module nlte_fomichev
 
   integer :: i, ix, js
 
-  real(kind_phys) :: o1_mw                       ! O molecular weight
-  real(kind_phys) :: o2_mw                       ! O2 molecular weight
-  real(kind_phys) :: o3_mw                       ! O3 molecular weight
-  real(kind_phys) :: co2_mw                      ! CO2 molecular weight
-  real(kind_phys) :: n2_mw                       ! N2 molecular weight
-  real(kind_phys) :: no_mw                       ! NO molecular weight
-  
   ! Physical constants in cgs units
   real(kind_phys)            :: akbl                           ! Boltzman constant
-  real(kind_phys)            :: anav                           ! Avogadro Number
   real(kind_phys), parameter :: grav0=980._kind_phys           ! gravitational constant
   real(kind_phys)            :: arad                           ! planet's radius (cm)
-  real(kind_phys)            :: ur                             ! universal gas constant (R_star)
   
   real(kind_phys), parameter :: a10=1.5988_kind_phys           ! reaction constant
   real(kind_phys), parameter :: const=2.63187E11_kind_phys     ! reaction constant
@@ -1011,8 +1002,6 @@ module nlte_fomichev
        1.6539e+05_kind_phys, 8.6958e+05_kind_phys, 9.0836e+04_kind_phys, 1.1753e+06_kind_phys, 8.8077e+04_kind_phys,      &
       -5.4751e+06_kind_phys,-7.6386e+05_kind_phys, 1.2589e+06_kind_phys, 2.1098e+04_kind_phys/
 
-  real(kind_phys), allocatable :: o3pxfac(:)      ! o3p cooling masking factors on WACCM vertical grids
-
   logical :: apply_co2_limit = .false.
   integer :: k1mb = 0
       
@@ -1020,10 +1009,9 @@ module nlte_fomichev
 contains
 !================================================================================================
 
-  subroutine nlte_fomichev_init ( pver, pverp, pref_mid, pref_edge, co2_mwi, n2_mwi, o1_mwi, o2_mwi, o3_mwi, no_mwi, &
-                                  apply_co2_limit_in, boltz, avogad, r_universal, rearth, masterproc, iulog, o3pxfac_out, &
-                                  errmsg, errflg )
-    use interpolate_data, only : lininterp
+  subroutine nlte_fomichev_init ( pver, pverp, pref_mid, pref_edge, apply_co2_limit_in, boltz, rearth, masterproc, &
+                                  iulog, errmsg, errflg )
+    use nlte_common, only: tgcmlevs, p0
 
     !     
     !     Original version from Ray Roble
@@ -1039,50 +1027,25 @@ contains
     !     AMAT,BMAT(43,9) - coefficients for the matrix parameterization
     !-----------------------------------------------------------------
 
-    real(kind_phys), intent(in) :: o1_mwi               ! O molecular weight [kg]
-    real(kind_phys), intent(in) :: o2_mwi               ! O2 molecular weight [kg]
-    real(kind_phys), intent(in) :: o3_mwi               ! O3 molecular weight [kg]
-    real(kind_phys), intent(in) :: co2_mwi              ! CO2 molecular weight [kg]
-    real(kind_phys), intent(in) :: n2_mwi               ! N2 molecular weight [kg]
-    real(kind_phys), intent(in) :: no_mwi               ! NO molecular weight [kg]
     logical,         intent(in) :: apply_co2_limit_in   ! limit CO2 when it passes the limit (error if .false.) [flag]
     integer,         intent(in) :: pver                 ! number of vertical layers [1]
     integer,         intent(in) :: pverp                ! number of vertical interfaces [1]
     real(kind_phys), intent(in) :: pref_mid(:)          ! reference pressure at layer midpoints [Pa]
     real(kind_phys), intent(in) :: pref_edge(:)         ! reference pressure at layer interfaces [Pa]
     real(kind_phys), intent(in) :: boltz                ! Boltzmann constant [J K-1]
-    real(kind_phys), intent(in) :: avogad               ! Avogadro number [molecules kmole-1]
-    real(kind_phys), intent(in) :: r_universal          ! universal gas constant [J K-1 kmole-1]
     real(kind_phys), intent(in) :: rearth               ! radius of the earth [m]
     logical,  intent(in) :: masterproc                  ! MPI root task
     integer,  intent(in) :: iulog                       ! log output unit
-    real(kind_phys),  intent(out) :: o3pxfac_out(:)     ! o3p cooling masking factors on WACCM vertical grids
     character(len=*), intent(out) :: errmsg
     integer,          intent(out) :: errflg
 
-    real(kind_phys), parameter :: p0 = 5.e-5_kind_phys  ! TIE-GCM reference pressure [Pa]
-    integer,         parameter :: tgcmlevs = 29
-    real(kind_phys) :: pz(tgcmlevs)           ! TIE-GCM pressure grids (single resolution,pz=-7...7,dpz=0.5 ), dimensionless
-    real(kind_phys) :: pp(tgcmlevs)           ! convert pz to Pascal
-    real(kind_phys) :: xfac0(tgcmlevs)        ! masking factors on TIE-GCM pressure grids
     integer :: k
-    integer :: ierr
 
     errmsg = ''
     errflg = 0
 
     akbl = boltz*1e7_kind_phys
-    anav = avogad*1e-3_kind_phys
-    ur   = r_universal*1e4_kind_phys
     arad = rearth*1e2_kind_phys  ! initialize planet's radius (cm)
-
-    if (allocated(o3pxfac)) deallocate(o3pxfac)
-    allocate(o3pxfac(pver), stat=ierr, errmsg=errmsg)
-    if (ierr /= 0) then
-       errflg = ierr
-       errmsg = 'nlte_fomichev_init: allocate of o3pxfac failed: '//trim(errmsg)
-       return
-    end if
 
     apply_co2_limit = apply_co2_limit_in
     find_k1mb: do k = 1, pverp
@@ -1097,43 +1060,10 @@ contains
        write(iulog,'(a,i6,g12.6)') 'nlte_fomichev_init: check CO2 mixing ratios above 1-mbar level: ',k1mb,pref_mid(k1mb)
     end if
     
-    ! set molecular weights
-    co2_mw = co2_mwi
-    n2_mw = n2_mwi
-    o1_mw = o1_mwi
-    o2_mw = o2_mwi
-    o3_mw = o3_mwi
-    no_mw = no_mwi
-
     ktop_co2cool = 1
     do k=1,pver
        if (pref_mid(k) < ptop_co2cool) ktop_co2cool = k
     end do
-
-    ! op3cooling masking factor  (from Kockarts and Peetermans [1981]
-    xfac0(1:3) = 0.01_kind_phys
-    xfac0(4:10) = [0.05_kind_phys, 0.1_kind_phys, 0.2_kind_phys, 0.4_kind_phys, 0.55_kind_phys, 0.7_kind_phys, 0.75_kind_phys]
-    xfac0(11:tgcmlevs) = 0.8_kind_phys
-
-    ! convert TIE-GCM pressure grid to Pascal
-
-    pz(1)=-7.0_kind_phys
-    do k=2,tgcmlevs
-       pz(k)=pz(k-1)+0.5_kind_phys
-    end do
-    do k=1,tgcmlevs
-       pp(k)=p0*exp(-pz(k))
-    end do
-    call lininterp( xfac0(tgcmlevs:1:-1), pp(tgcmlevs:1:-1), tgcmlevs, o3pxfac, pref_mid, pver )
-    do k=1,pver
-       if (pref_mid(k) > pp(1)) then
-          o3pxfac(k)=0._kind_phys
-       else if (pref_mid(k) <= pp(tgcmlevs)) then
-          o3pxfac(k)=xfac0(tgcmlevs)
-       end if
-    end do
-
-    o3pxfac_out = o3pxfac
 
   end subroutine nlte_fomichev_init
 
@@ -1141,6 +1071,7 @@ contains
 
   subroutine nlte_fomichev_run (ncol, pver, pverp, pmid,pint,t,xo2,xo,xo3,xn2,xco2,co2_vmr,coolf,&
                                 co2cool_out, o3cool_out, c2scool_out, errmsg, errflg )
+    use nlte_common, only: co2_mw, o1_mw, o2_mw, no_mw, n2_mw, anav, ur
 
     !
     !     author: F. Sassi (Dec, 1999)
@@ -1189,7 +1120,7 @@ contains
     integer, intent(in) :: pverp                         ! number of vertical interfaces
 
     real(kind_phys), intent(in) :: pmid(:,:)             ! model pressure at mid-point
-    real(kind_phys), intent(in) :: pint(:,:)            ! model pressure at interfaces
+    real(kind_phys), intent(in) :: pint(:,:)             ! model pressure at interfaces
     real(kind_phys), intent(in) :: t(:,:)                ! Neutral temperature (K)
     real(kind_phys), intent(in) :: xco2(:,:)             ! CO2 profile
     real(kind_phys), intent(in) :: xn2(:,:)              ! N2 profile

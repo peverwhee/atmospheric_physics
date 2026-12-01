@@ -13,27 +13,32 @@ module o3pcooling
   public :: o3pcooling_run
 
   ! Module-level variables
-  real(kind_phys) :: anav
-  real(kind_phys) :: o1_mw
-  real(kind_phys), allocatable :: o3pxfac(:)
+  real(kind_phys), allocatable :: o3pxfac(:) ! o3p cooling masking factors on WACCM vertical grids
 
 !================================================================================================
 contains
 !================================================================================================
 
-   subroutine o3pcooling_init(avogad, o1_mw_in, o3pxfac_in, errmsg, errflg)
-     real(kind_phys), intent(in) :: avogad
-     real(kind_phys), intent(in) :: o1_mw_in
-     real(kind_phys), intent(in) :: o3pxfac_in(:)
+   !> \section arg_table_o3pcooling_init  Argument Table
+   !! \htmlinclude o3pcooling_init.html
+   subroutine o3pcooling_init(pver, pref_mid, errmsg, errflg)
+     use nlte_common, only: tgcmlevs, p0
+     use interpolate_data, only : lininterp
+     integer,         intent(in) :: pver
+     real(kind_phys), intent(in) :: pref_mid(:,:)
      integer, intent(out) :: errflg
      character(len=*), intent(out) :: errmsg
+
+     ! Local variables
+     real(kind_phys) :: pz(tgcmlevs)           ! TIE-GCM pressure grids (single resolution,pz=-7...7,dpz=0.5 ), dimensionless
+     real(kind_phys) :: pp(tgcmlevs)           ! convert pz to Pascal
+     real(kind_phys) :: xfac0(tgcmlevs)        ! masking factors on TIE-GCM pressure grids
+     integer :: k
 
      errmsg = ''
      errflg = 0
 
-     o1_mw = o1_mw_in
-     anav = avogad * 1e-3_kind_phys
-
+     ! op3cooling masking factor  (from Kockarts and Peetermans [1981]
      if (allocated(o3pxfac)) then 
         deallocate(o3pxfac)
      end if
@@ -42,11 +47,38 @@ contains
         errmsg = 'o3pcooling_init: allocate of o3pxfac failed: '//trim(errmsg)
         return
      end if
-     o3pxfac = o3pxfac_in
+
+     xfac0(1:3) = 0.01_kind_phys
+     xfac0(4:10) = [0.05_kind_phys, 0.1_kind_phys, 0.2_kind_phys, 0.4_kind_phys, 0.55_kind_phys, 0.7_kind_phys, 0.75_kind_phys]
+     xfac0(11:tgcmlevs) = 0.8_kind_phys
+
+     ! convert TIE-GCM pressure grid to Pascal
+
+     pz(1)=-7.0_kind_phys
+     do k=2,tgcmlevs
+        pz(k)=pz(k-1)+0.5_kind_phys
+     end do
+
+     do k=1,tgcmlevs
+        pp(k)=p0*exp(-pz(k))
+     end do
+
+     call lininterp(xfac0(tgcmlevs:1:-1), pp(tgcmlevs:1:-1), tgcmlevs, o3pxfac, pref_mid, pver)
+
+     do k=1,pver
+        if (pref_mid(k) > pp(1)) then
+           o3pxfac(k)=0._kind_phys
+        else if (pref_mid(k) <= pp(tgcmlevs)) then
+           o3pxfac(k)=xfac0(tgcmlevs)
+        end if
+     end do
 
    end subroutine o3pcooling_init
 
+   !> \section arg_table_o3pcooling_run  Argument Table
+   !! \htmlinclude o3pcooling_run.html
    subroutine o3pcooling_run(ncol, pver, t, o1mmr, o3pcool, errmsg, errflg)
+     use nlte_common, only: o1mmr, anav
      !
      ! Adapted from TIE-GCM 
      ! Original equation is from Bates [1951]

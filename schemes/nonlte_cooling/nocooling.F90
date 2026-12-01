@@ -12,42 +12,15 @@ module nocooling
   public :: nocooling_init
   public :: nocooling_run
 
-  ! Module-level variables
-  real(kind_phys) :: anav
-  real(kind_phys) :: ur
-  real(kind_phys) :: o1_mw
-  real(kind_phys) :: o2_mw
-  real(kind_phys) :: n2_mw
-  real(kind_phys) :: no_mw
-
 !================================================================================================
 contains
 !================================================================================================
 
-  subroutine nocooling_init(avogad, r_universal, o1_mw_in, o2_mw_in, n2_mw_in, no_mw_in, errmsg, errflg)
-    real(kind_phys), intent(in) :: avogad
-    real(kind_phys), intent(in) :: r_universal
-    real(kind_phys), intent(in) :: o1_mw_in
-    real(kind_phys), intent(in) :: o2_mw_in
-    real(kind_phys), intent(in) :: n2_mw_in
-    real(kind_phys), intent(in) :: no_mw_in
-    integer, intent(out) :: errflg
-    character(len=*), intent(out) :: errmsg
-
-    errflg = 0
-    errmsg = ''
-
-    o1_mw = o1_mw_in
-    o2_mw = o2_mw_in
-    n2_mw = n2_mw_in
-    no_mw = no_mw_in
-    anav = avogad * 1e-3_kind_phys
-    ur = r_universal * 1e4_kind_phys
-
-  end subroutine nocooling_init
-
+  !> \section arg_table_nocooling_run  Argument Table
+  !! \htmlinclude nocooling_run.html
   subroutine nocooling_run(ncol, pver, t, pmid, nommr, o1mmr, o2mmr, &
                   o3mmr, n2mmr, nocool, errmsg, errflg)
+    use nlte_common, only: o1mmr, o2mmr, nommr, n2mmr, anav, ur
 
     integer,         intent(in) :: ncol          ! number of columns
     integer,         intent(in) :: pver          ! number of vertical layers

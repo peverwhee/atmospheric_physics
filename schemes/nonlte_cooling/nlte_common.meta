@@ -1,0 +1,56 @@
+[ccpp-table-properties]
+  name = nlte_common
+  type = scheme
+
+[ccpp-arg-table]
+  name  = nlte_common_init
+  type  = scheme
+[ avogad ]
+  standard_name = avogadro_number
+  units = molecules kmol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ r_universal ]
+  standard_name = universal_gas_constant
+  units = J K-1 kmol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ o1_mw_in ]
+  standard_name = molecular_weight_of_o1_for_high_altitude_physics
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ o2_mw_in ]
+  standard_name = molecular_weight_of_o2_for_high_altitude_physics
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ n2_mw_in ]
+  standard_name = molecular_weight_of_n2_for_high_altitude_physics
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ no_mw_in ]
+  standard_name = molecular_weight_of_no_for_high_altitude_physics
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ errmsg ]
+  standard_name = ccpp_error_message
+  units = none
+  type = character | kind = len=*
+  dimensions = ()
+  intent = out
+[ errflg ]
+  standard_name = ccpp_error_code
+  units = 1
+  type = integer
+  dimensions = ()
+  intent = out
+
