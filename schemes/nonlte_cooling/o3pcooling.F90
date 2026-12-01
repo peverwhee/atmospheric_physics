@@ -25,7 +25,7 @@ contains
      use nlte_common, only: tgcmlevs, p0
      use interpolate_data, only : lininterp
      integer,         intent(in) :: pver
-     real(kind_phys), intent(in) :: pref_mid(:,:)
+     real(kind_phys), intent(in) :: pref_mid(:)
      integer, intent(out) :: errflg
      character(len=*), intent(out) :: errmsg
 
@@ -42,7 +42,7 @@ contains
      if (allocated(o3pxfac)) then 
         deallocate(o3pxfac)
      end if
-     allocate(o3pxfac(size(o3pxfac_in)), stat=errflg, errmsg=errmsg)
+     allocate(o3pxfac(pver), stat=errflg, errmsg=errmsg)
      if (errflg /= 0) then
         errmsg = 'o3pcooling_init: allocate of o3pxfac failed: '//trim(errmsg)
         return
@@ -78,7 +78,7 @@ contains
    !> \section arg_table_o3pcooling_run  Argument Table
    !! \htmlinclude o3pcooling_run.html
    subroutine o3pcooling_run(ncol, pver, t, o1mmr, o3pcool, errmsg, errflg)
-     use nlte_common, only: o1mmr, anav
+     use nlte_common, only: o1_mw, anav
      !
      ! Adapted from TIE-GCM 
      ! Original equation is from Bates [1951]

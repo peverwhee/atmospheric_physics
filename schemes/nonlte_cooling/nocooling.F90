@@ -9,7 +9,6 @@ module nocooling
   private
 
   ! Public interfaces
-  public :: nocooling_init
   public :: nocooling_run
 
 !================================================================================================
@@ -20,7 +19,7 @@ contains
   !! \htmlinclude nocooling_run.html
   subroutine nocooling_run(ncol, pver, t, pmid, nommr, o1mmr, o2mmr, &
                   o3mmr, n2mmr, nocool, errmsg, errflg)
-    use nlte_common, only: o1mmr, o2mmr, nommr, n2mmr, anav, ur
+    use nlte_common, only: o1_mw, o2_mw, no_mw, n2_mw, anav, ur
 
     integer,         intent(in) :: ncol          ! number of columns
     integer,         intent(in) :: pver          ! number of vertical layers

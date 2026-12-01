@@ -16,16 +16,19 @@ module nlte_common
   real(kind_phys), public :: anav
   real(kind_phys), public :: ur
 
+  public :: nlte_common_init
+
   contains
 
   subroutine nlte_common_init(avogad, r_universal, co2_mw_in, o1_mw_in, o2_mw_in, o3_mw_in, &
-                  n2_mw_in, n0_mw_in, errmsg, errflg)
+                  n2_mw_in, no_mw_in, errmsg, errflg)
 
      real(kind_phys), intent(in) :: avogad
      real(kind_phys), intent(in) :: r_universal
      real(kind_phys), intent(in) :: co2_mw_in
      real(kind_phys), intent(in) :: o1_mw_in
      real(kind_phys), intent(in) :: o2_mw_in
+     real(kind_phys), intent(in) :: o3_mw_in
      real(kind_phys), intent(in) :: n2_mw_in
      real(kind_phys), intent(in) :: no_mw_in
      integer, intent(out) :: errflg
