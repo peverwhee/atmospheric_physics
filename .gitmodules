@@ -36,6 +36,3 @@
 	fxsparse = ../.ext_co2_cooling_sparse_checkout
 	fxtag = 29324906029626282642fb27b2a395b8fa828bdc
 	fxDONOTUSEurl = https://github.com/fedef17/CO2_cool_fort.git
-[submodule "schemes/nonlte_heating/ext_co2_cooling"]
-	path = schemes/nonlte_heating/ext_co2_cooling
-	url = https://github.com/fedef17/CO2_cool_fort.git
