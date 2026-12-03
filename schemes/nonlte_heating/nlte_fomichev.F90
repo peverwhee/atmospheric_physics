@@ -1013,8 +1013,6 @@ contains
   !! \htmlinclude nlte_fomichev_init.html
   subroutine nlte_fomichev_init ( pver, pverp, pref_mid, pref_edge, apply_co2_limit_in, boltz, rearth, masterproc, &
                                   iulog, errmsg, errflg )
-    use nlte_common, only: tgcmlevs, p0
-
     !     
     !     Original version from Ray Roble
     !     First adapted to CCM by F. Sassi - November 1999

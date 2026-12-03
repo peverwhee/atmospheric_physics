@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="nonlte_heating" version="1.0">
+  <group name="physics_after_coupler">
+    <!-- Register the radiation gas constituents for snapshot testing: -->
+    <scheme>prescribe_radiative_gas_concentrations</scheme>
+
+    <!-- NLTE heating calculations (make nested suite?) -->
+    <scheme>nlte_common</scheme>
+    <scheme>nlte_fomichev</scheme>
+    <scheme>nocooling</scheme>
+    <scheme>o3pcooling</scheme>
+    <scheme>nlte_extco2</scheme>
+    <scheme>calculate_nlte_heating</scheme>
+
+    <!-- Diagnostics -->
+
+    <!-- State updaters -->
+    <scheme>apply_heating_rate</scheme>
+    <scheme>geopotential_temp</scheme>
+  </group>
+</suite>

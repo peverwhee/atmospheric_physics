@@ -1,0 +1,150 @@
+[ccpp-table-properties]
+  name = nlte_extco2
+  type = scheme
+  dependencies = <5 EXTENDED CO2 FILES>
+
+[ccpp-arg-table]
+  name  = nlte_extco2_init
+  type  = scheme
+[ seconds_per_day ]
+  standard_name = seconds_in_calendar_day
+  units = s
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ errmsg ]
+  standard_name = ccpp_error_message
+  units = none
+  type = character | kind = len=*
+  dimensions = ()
+  intent = out
+[ errflg ]
+  standard_name = ccpp_error_code
+  units = 1
+  type = integer
+  dimensions = ()
+  intent = out
+
+[ccpp-arg-table]
+  name  = nlte_extco2_run
+  type  = scheme
+[ ncol ]
+  standard_name = horizontal_loop_extent
+  units = count
+  type = integer
+  dimensions = ()
+  intent = in
+[ pver ]
+  standard_name = vertical_layer_dimension
+  units = count
+  type = integer
+  dimensions = ()
+  intent = in
+[ pverp ]
+  standard_name = vertical_interface_dimension
+  units = count
+  type = integer
+  dimensions = ()
+  intent = in
+[ nlte_use_extco2 ]
+  standard_name = use_extended_co2_cooling
+  units = flag
+  type = logical
+  dimensions = ()
+  intent = in
+[ mbarv ]
+  standard_name = composition_dependent_mean_molecular_dry_air_weight
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ temp ]
+  standard_name = air_temperature
+  units = K
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ pres ]
+  standard_name = air_pressure
+  units = Pa
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ co2mmr ]
+  standard_name = mass_mixing_ratio_of_co2_for_non_lte_heating
+  units = kg kg-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ n2mmr ]
+  standard_name = mass_mixing_ratio_of_n2_for_non_lte_heating
+  units = kg kg-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ ommr ]
+  standard_name = mass_mixing_ratio_of_o_for_non_lte_heating
+  units = kg kg-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ o2mmr ]
+  standard_name = mass_mixing_ratio_of_o2_for_non_lte_heating
+  units = kg kg-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ co2cooling ]
+  standard_name = extended_co2_cooling_rate
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ tempout ]
+  standard_name = air_temperature_used_in_extended_co2_cooling_calculation
+  units = K
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ presout ]
+  standard_name = air_pressure_used_in_extended_co2_cooling_calculation
+  units = Pa
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ co2_out ]
+  standard_name = volume_mixing_ratio_of_co2_used_in_extended_co2_cooling_calculation
+  units = mol mol-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ o_out ]
+  standard_name = volume_mixing_ratio_of_o_used_in_extended_co2_cooling_calculation
+  units = mol mol-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ o2_out ]
+  standard_name = volume_mixing_ratio_of_o2_used_in_extended_co2_cooling_calculation
+  units = mol mol-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ n2_out ]
+  standard_name = volume_mixing_ratio_of_n2_used_in_extended_co2_cooling_calculation
+  units = mol mol-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
+[ errmsg ]
+  standard_name = ccpp_error_message
+  units = none
+  type = character | kind = len=*
+  dimensions = ()
+  intent = out
+[ errflg ]
+  standard_name = ccpp_error_code
+  units = 1
+  type = integer
+  dimensions = ()
+  intent = out

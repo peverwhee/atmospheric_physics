@@ -148,7 +148,7 @@
   dimensions = ()
   intent = in
 [ coolf ]
-  standard_name = non_lte_heating_rate_due_to_fomichev
+  standard_name = non_lte_longwave_heating_rate_due_to_fomichev
   units = K s-1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)

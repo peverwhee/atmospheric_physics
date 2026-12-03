@@ -17,6 +17,12 @@
   type = real | kind = kind_phys
   dimensions = ()
   intent = in
+[ co2_mw_in ]
+  standard_name = molecular_weight_of_co2_for_high_altitude_physics
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
 [ o1_mw_in ]
   standard_name = molecular_weight_of_o1_for_high_altitude_physics
   units = g mol-1
@@ -25,6 +31,12 @@
   intent = in
 [ o2_mw_in ]
   standard_name = molecular_weight_of_o2_for_high_altitude_physics
+  units = g mol-1
+  type = real | kind = kind_phys
+  dimensions = ()
+  intent = in
+[ o3_mw_in ]
+  standard_name = molecular_weight_of_o3_for_high_altitude_physics
   units = g mol-1
   type = real | kind = kind_phys
   dimensions = ()

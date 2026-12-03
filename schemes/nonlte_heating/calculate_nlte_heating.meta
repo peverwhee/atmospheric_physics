@@ -5,6 +5,18 @@
 [ccpp-arg-table]
   name  = calculate_nlte_heating_run
   type  = scheme
+[ qrlfomichev ]
+  standard_name = non_lte_longwave_heating_rate_due_to_fomichev
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ o3cool ]
+  standard_name = cooling_rate_due_to_o3
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
 [ nocool ]
   standard_name = cooling_rate_due_to_no
   units = K s-1
@@ -17,12 +29,30 @@
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
   intent = in
-[ qrlf ]
-  standard_name = non_lte_heating_rate
+[ co2cooling ]
+  standard_name = extended_co2_cooling_rate
   units = K s-1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
-  intent = inout
+  intent = in
+[ cpairv ]
+  standard_name = composition_dependent_specific_heat_of_dry_air_at_constant_pressure
+  units = J kg-1 K-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ nlte_use_extco2 ]
+  standard_name = use_extended_co2_cooling
+  units = flag
+  type = logical
+  dimensions = ()
+  intent = in
+[ qrlf ]
+  standard_name = non_lte_longwave_heating_rate
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = out
 [ errmsg ]
   standard_name = ccpp_error_message
   units = none

@@ -58,6 +58,8 @@ contains
     errflg = 0
     errmsg = ''
 
+    nocool = 0._kind_phys
+
     ! Calculate mean air molecular weight
     do kdx = 1, pver
        do idx = 1, ncol

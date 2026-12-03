@@ -108,6 +108,8 @@ contains
      errmsg = ''
      errflg = 0
 
+     o3pcool = 0._kind_phys
+
      invtemp = 1.0_kind_phys / t
      anavfac = anav / o1_mw
 
