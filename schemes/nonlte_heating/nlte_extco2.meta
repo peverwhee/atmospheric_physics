@@ -1,7 +1,11 @@
 [ccpp-table-properties]
   name = nlte_extco2
   type = scheme
-  dependencies = <5 EXTENDED CO2 FILES>
+  dependencies = ext_co2_cooling/source/modules/co2cool.F90
+  dependencies = ext_co2_cooling/source/modules/coedat.F90
+  dependencies = ext_co2_cooling/source/modules/constants.F90
+  dependencies = ext_co2_cooling/source/modules/precision.F90
+  dependencies = ext_co2_cooling/source/modules/varsub.F90
 
 [ccpp-arg-table]
   name  = nlte_extco2_init
