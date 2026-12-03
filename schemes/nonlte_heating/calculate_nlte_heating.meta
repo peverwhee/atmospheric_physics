@@ -1,0 +1,37 @@
+[ccpp-table-properties]
+  name = calculate_nlte_heating
+  type = scheme
+
+[ccpp-arg-table]
+  name  = calculate_nlte_heating_run
+  type  = scheme
+[ nocool ]
+  standard_name = cooling_rate_due_to_no
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ o3pcool ]
+  standard_name = cooling_rate_due_to_o3p
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = in
+[ qrlf ]
+  standard_name = non_lte_heating_rate
+  units = K s-1
+  type = real | kind = kind_phys
+  dimensions = (horizontal_loop_extent, vertical_layer_dimension)
+  intent = inout
+[ errmsg ]
+  standard_name = ccpp_error_message
+  units = none
+  type = character | kind = len=*
+  dimensions = ()
+  intent = out
+[ errflg ]
+  standard_name = ccpp_error_code
+  units = 1
+  type = integer
+  dimensions = ()
+  intent = out

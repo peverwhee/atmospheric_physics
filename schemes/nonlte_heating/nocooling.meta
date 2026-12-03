@@ -30,31 +30,31 @@
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
   intent = in
 [ nommr ]
-  standard_name = mass_mixing_ratio_of_no_for_high_altitude_physics
+  standard_name = mass_mixing_ratio_of_no_for_non_lte_heating
   units = kg kg -1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
   intent = in
 [ o1mmr ]
-  standard_name = mass_mixing_ratio_of_o1_for_high_altitude_physics
+  standard_name = mass_mixing_ratio_of_o_for_non_lte_heating
   units = kg kg-1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
   intent = in
 [ o2mmr ]
-  standard_name = mass_mixing_ratio_of_o2_for_high_altitude_physics
+  standard_name = mass_mixing_ratio_of_o2_for_non_lte_heating
   units = kg kg-1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
   intent = in
 [ o3mmr ]
-  standard_name = mass_mixing_ratio_of_o3_for_high_altitude_physics
+  standard_name = mass_mixing_ratio_of_o3_for_non_lte_heating
   units = kg kg-1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)
   intent = in
 [ n2mmr ]
-  standard_name = mass_mixing_ratio_of_n2_for_high_altitude_physics
+  standard_name = mass_mixing_ratio_of_n2_for_non_lte_heating
   units = kg kg-1
   type = real | kind = kind_phys
   dimensions = (horizontal_loop_extent, vertical_layer_dimension)

@@ -1009,6 +1009,8 @@ module nlte_fomichev
 contains
 !================================================================================================
 
+  !> \section arg_table_nlte_fomichev_init  Argument Table
+  !! \htmlinclude nlte_fomichev_init.html
   subroutine nlte_fomichev_init ( pver, pverp, pref_mid, pref_edge, apply_co2_limit_in, boltz, rearth, masterproc, &
                                   iulog, errmsg, errflg )
     use nlte_common, only: tgcmlevs, p0
@@ -1069,7 +1071,9 @@ contains
 
 !==================================================================================================
 
-  subroutine nlte_fomichev_run (ncol, pver, pverp, pmid,pint,t,xo2,xo,xo3,xn2,xco2,co2_vmr,coolf,&
+  !> \section arg_table_nlte_fomichev_run  Argument Table
+  !! \htmlinclude nlte_fomichev_run.html
+  subroutine nlte_fomichev_run (ncol, pver, pverp, pmid, pint, t, xo2, xo, xo3, xn2, xco2, co2_vmr, coolf, &
                                 co2cool_out, o3cool_out, c2scool_out, errmsg, errflg )
     use nlte_common, only: co2_mw, o1_mw, o2_mw, o3_mw, no_mw, n2_mw, anav, ur
 

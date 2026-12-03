@@ -15,6 +15,8 @@ module calculate_nlte_heating
 contains
 !================================================================================================
 
+  !> \section arg_table_calculate_nlte_heating_run  Argument Table
+  !! \htmlinclude calculate_nlte_heating_run.html
   subroutine calculate_nlte_heating_run(nocool, o3pcool, qrlf, errmsg, errflg)
 
 
